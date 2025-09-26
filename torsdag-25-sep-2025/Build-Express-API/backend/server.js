@@ -94,6 +94,7 @@ app.post("/movies/bulk", (req, res) => {
   });
 });
 
+// POST endpoint: tilføj en enkelt film
 app.post("/movies", (req, res) => {
   const newMovie = req.body; // hent data fra request body
   if (!newMovie.title) {
@@ -142,7 +143,7 @@ app.patch("/movies/:id", (req, res) => {
     movie.startYear = year;
   }
 
-  // Opdatér charactee hvis den er inkluderet
+  // Opdatér character hvis den er inkluderet
   if (updates.character !== undefined) {
     if (
       typeof updates.character !== "string" ||
@@ -159,6 +160,7 @@ app.patch("/movies/:id", (req, res) => {
   res.json({ message: "Film opdateret", movie: movie });
 });
 
+// DELETE endpoint: slet en film fra listen
 app.delete("/movies/:id", (req, res) => {
   const movieId = parseInt(req.params.id); // Konverter id til tal
   const movieIndex = movies.findIndex((movie) => movie.id === movieId);
